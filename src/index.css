@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Design System ── */
+:root {
+  --color-black:     #0A0A0A;
+  --color-gold:      #C9A84C;
+  --color-gold-light:#E2C97E;
+  --color-gold-dark: #A07830;
+  --color-cream:     #F9F6F0;
+  --color-muted:     #8A8070;
+  --color-surface:   #141414;
+  --color-surface2:  #1C1C1C;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --shadow-gold: 0 0 40px rgba(201,168,76,0.25);
+  --shadow-card: 0 8px 40px rgba(0,0,0,0.5);
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-black);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* ── Typography ── */
+.font-display { font-family: var(--font-display); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+/* ── Gold shimmer button effect ── */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-light));
+  color: #0A0A0A;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.btn-gold:hover::after { left: 125%; }
+.btn-gold:active { transform: scale(0.97); }
+
+/* ── Gold outline button ── */
+.btn-outline {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: var(--color-gold);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  border-radius: 2px;
+  border: 1.5px solid var(--color-gold);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.btn-outline:hover {
+  background: var(--color-gold);
+  color: #0A0A0A;
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-outline:active { transform: scale(0.97); }
+
+/* ── Section tag ── */
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 1rem;
+}
+
+/* ── Section heading ── */
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--color-cream);
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+}
+
+/* ── Gold divider ── */
+.gold-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-gold-dark), var(--color-gold));
+  margin: 1rem 0 2rem;
+}
+
+/* ── Gold divider centered ── */
+.gold-divider-center {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-dark));
+  margin: 1rem auto 2rem;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--color-surface);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 4px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 0 0 1px var(--color-gold), var(--shadow-gold), var(--shadow-card);
+  border-color: var(--color-gold);
+}
+
+/* ── Glassmorphism ── */
+.glass {
+  background: rgba(10,10,10,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201,168,76,0.2);
+}
+
+/* ── Pulse animation for CTAs ── */
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+  50%       { box-shadow: 0 0 0 12px rgba(201,168,76,0); }
+}
+
+.pulse-gold { animation: pulse-gold 2.5s ease-in-out infinite; }
+
+/* ── Gold shimmer text ── */
+@keyframes gold-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(90deg, var(--color-gold-dark) 0%, var(--color-gold-light) 40%, var(--color-gold) 60%, var(--color-gold-dark) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gold-shimmer 4s linear infinite;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-black); }
+::-webkit-scrollbar-thumb { background: var(--color-gold-dark); border-radius: 3px; }
+
+/* ── Input styles ── */
+.input-dark {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 2px;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  padding: 0.625rem 0.875rem;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.input-dark::placeholder { color: var(--color-muted); }
+.input-dark:focus { border-color: var(--color-gold); }
+.input-dark option { background: #1C1C1C; color: var(--color-cream); }
+
+/* ── Section spacing ── */
+.section-py { padding-top: 6rem; padding-bottom: 6rem; }
+
+/* ── Most Popular ribbon ── */
+.ribbon {
+  position: absolute;
+  top: 16px;
+  right: -8px;
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
+  color: #0A0A0A;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 1px 0 0 1px;
+  z-index: 10;
+}
+
+.ribbon::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  border-left: 8px solid var(--color-gold-dark);
+  border-bottom: 8px solid transparent;
+}
+
+/* ── Overlay image hover ── */
+.img-overlay-wrap { overflow: hidden; position: relative; }
+.img-overlay-wrap img {
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.img-overlay-wrap:hover img { transform: scale(1.08); }
+
+/* ── Star rating ── */
+.stars { color: var(--color-gold); letter-spacing: 2px; }

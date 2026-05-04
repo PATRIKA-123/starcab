@@ -1,0 +1,48 @@
+export const fleet = [
+  {
+    id: 'sedan',
+    category: 'Sedan',
+    models: ['Toyota Etios', 'Maruti Dzire'],
+    capacity: '4+1',
+    icon: 'car',
+    description: 'Comfortable sedans for city transfers and short outstation trips.',
+    features: ['AC', 'Music System', 'Boot Space'],
+    bestFor: 'Airport transfers, local sightseeing, city travel',
+    popular: false,
+  },
+  {
+    id: 'suv',
+    category: 'SUV',
+    models: ['Maruti Ertiga', 'Toyota Rumion'],
+    capacity: '6+1',
+    icon: 'car',
+    description: 'Spacious SUVs perfect for family trips and group travel.',
+    features: ['AC', 'Extra Luggage Space', 'Comfortable Seating'],
+    bestFor: 'Family trips, group travel, mid-range outstation',
+    popular: false,
+  },
+  {
+    id: 'large-suv',
+    category: 'Large SUV',
+    models: ['Toyota Innova', 'Innova Crysta', 'Innova HyCross'],
+    capacity: '7+1',
+    icon: 'car',
+    description: 'Premium Innova variants — the gold standard for Rajasthan road trips.',
+    features: ['Premium AC', 'Reclining Seats', 'USB Charging', 'Extra Luggage'],
+    bestFor: 'Long outstation, wedding travel, VIP transfers',
+    popular: true,
+  },
+  {
+    id: 'tempo',
+    category: 'Tempo Traveller',
+    models: ['12+1 Seater Tempo Traveller'],
+    capacity: '12+1',
+    icon: 'bus',
+    description: 'Ideal for large groups exploring all of Rajasthan together.',
+    features: ['Push-back Seats', 'AC', 'Music System', 'Large Luggage Area'],
+    bestFor: 'Group tours, pilgrimages, corporate outings, all Rajasthan',
+    popular: false,
+  },
+];
+
+export default fleet;
